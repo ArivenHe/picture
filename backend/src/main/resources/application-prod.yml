@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/${MYSQL_DB:picture}?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:picture}
+    password: ${MYSQL_PASSWORD:3LAZ4sA4YcHTzP76}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+app:
+  admin:
+    password: ${ADMIN_PASSWORD:admin123456}
+  storage:
+    location: ${STORAGE_LOCATION:/opt/picture-bed/uploads}
+    public-base-url: ${PUBLIC_BASE_URL:https://picture-api.jmi-openatom.cn}
+  upload:
+    max-file-size-bytes: 52428800
+    max-daily-uploads-per-source: 5
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:https://picture.jmi-openatom.cn}
